@@ -1,0 +1,65 @@
+# === Private keys, signing & cloud deployment (NEVER commit) ===
+Android/signing/
+Android/out/
+Android/tools/
+Android/work/
+Android/Gemini*.md
+Android/check.cjs
+Android/extract-check.py
+发布/
+*.keystore
+*.jks
+*.apk
+*.tar.gz
+*.env
+.env*
+
+# === Large offline AI models & WASM bundles (exceed GitHub 100MB limit) ===
+*.gguf
+*.onnx
+*.wasm
+*.wasm.gz
+*.data.gz
+pwa/office/bin/
+pwa/vendor/spark/*.gguf
+pwa/vendor/asr/whisper-base/onnx/
+
+# === Dependencies, caches & build artifacts ===
+node_modules/
+pwa/editor-src/node_modules/
+backend/packages/
+backend/__pycache__/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# === Internal backups, audits, training logs & scratch files ===
+备份-*/
+审计*/
+复核*/
+追问复核*/
+训练*/
+功能审核-*/
+技术验证/
+汇报筹备/
+灵感折叠研究/
+ui-restraint/
+交接与任务记录.md
+共同开发规范.md
+AGENTS.md
+GEMINI.md
+00 项目起点.md
+01 手机端信息架构与页面规划.md
+02 从0到1产品方案与答辩全案.*
+03 技术架构与开发方案.md
+启动本机转换.cmd
+手机端逐页对齐检查.html
+折页353逐页修改规划.html
+pwa/手机端354画框核对表.html
+pwa/verify-*.cjs
+pwa/audit-*
+pwa/预览检查/
+*.png
+!pwa/assets/*.png
+!Android/res/**/*.png

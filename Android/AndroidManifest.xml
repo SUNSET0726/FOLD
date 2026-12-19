@@ -1,0 +1,48 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="cn.sunset0726.fold" android:versionCode="98" android:versionName="0.98-test">
+ <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
+ <uses-permission android:name="android.permission.INTERNET"/>
+ <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+ <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28"/>
+ <uses-feature android:name="android.hardware.microphone" android:required="false"/>
+ <application android:enableOnBackInvokedCallback="false" android:label="折页 FOLD" android:icon="@drawable/fold" android:allowBackup="false" android:usesCleartextTraffic="false" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+  <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize" android:configChanges="keyboard|keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout|uiMode|density|fontScale">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+   <intent-filter>
+    <action android:name="android.intent.action.VIEW"/>
+    <category android:name="android.intent.category.DEFAULT"/>
+    <category android:name="android.intent.category.BROWSABLE"/>
+    <data android:scheme="content"/>
+    <data android:scheme="file"/>
+    <data android:mimeType="text/*"/>
+    <data android:mimeType="application/pdf"/>
+    <data android:mimeType="application/vnd.openxmlformats-officedocument.wordprocessingml.document"/>
+    <data android:mimeType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"/>
+    <data android:mimeType="application/vnd.openxmlformats-officedocument.presentationml.presentation"/>
+    <data android:mimeType="application/msword"/>
+    <data android:mimeType="application/vnd.ms-excel"/>
+    <data android:mimeType="application/vnd.ms-powerpoint"/>
+    <data android:mimeType="application/json"/>
+    <data android:mimeType="application/rtf"/>
+    <data android:mimeType="application/octet-stream"/>
+    <data android:mimeType="image/*"/>
+   </intent-filter>
+   <intent-filter>
+    <action android:name="android.intent.action.SEND"/>
+    <category android:name="android.intent.category.DEFAULT"/>
+    <data android:mimeType="text/*"/>
+    <data android:mimeType="application/pdf"/>
+    <data android:mimeType="application/vnd.openxmlformats-officedocument.wordprocessingml.document"/>
+    <data android:mimeType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"/>
+    <data android:mimeType="application/vnd.openxmlformats-officedocument.presentationml.presentation"/>
+    <data android:mimeType="application/msword"/>
+    <data android:mimeType="application/vnd.ms-excel"/>
+    <data android:mimeType="application/vnd.ms-powerpoint"/>
+    <data android:mimeType="application/json"/>
+    <data android:mimeType="application/rtf"/>
+    <data android:mimeType="application/octet-stream"/>
+    <data android:mimeType="image/*"/>
+   </intent-filter>
+  </activity>
+ </application>
+</manifest>
+

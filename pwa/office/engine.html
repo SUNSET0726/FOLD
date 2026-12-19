@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>libreoffice-wasm engine</title>
+<!-- One LibreOffice command line (soffice --headless ...) per page load. Load it in a hidden
+     same-origin iframe, one iframe per job (libreoffice.js does this). The binaries in bin/
+     run with cooperative threads (coop.js), so the page does NOT need to be cross-origin
+     isolated (no COOP/COEP headers); it works the same on an isolated page.
+     postMessage protocol with the parent:
+       engine → parent:  {type:'lo-ready'}
+       parent → engine:  {type:'lo-run', id, args:[...], files:[{name, bytes:ArrayBuffer}],
+                          fonts?:[{name, bytes:ArrayBuffer}]}
+                         files land in /tmp/in/<name>; args are soffice's own command line,
+                         with input files named /tmp/in/<name> and output going to /tmp/out;
+                         fonts (.ttf/.otf/.ttc) are added to LibreOffice's font folder
+       engine → parent:  {type:'lo-done', id, code, files:[{name, bytes}], log:[...]}
+                         every file under /tmp/out, plus what soffice printed
+     Query: ?v=<binaries version> is appended to every bin/ URL (cache busting).
+     soffice's CLI never exits here (its event loop keeps the runtime alive), so the job is
+     done when every input has printed its "convert ... -> <target>" or "Error:" line and
+     every target is written and closed. -->
+</head>
+<body>
+<canvas id="qtcanvas" style="display:none"></canvas>
+<script src="coop.js"></script>
+<script src="run.js"></script>
+</body>
+</html>

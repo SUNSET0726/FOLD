@@ -1,0 +1,36 @@
+{
+  "name": "折页 FOLD",
+  "short_name": "折页",
+  "display": "standalone",
+  "start_url": "./",
+  "scope": "./",
+  "theme_color": "#ffffff",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "assets/192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "file_handlers": [
+    {
+      "action": "./",
+      "accept": {
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document": [".docx"],
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [".xlsx"],
+        "application/vnd.openxmlformats-officedocument.presentationml.presentation": [".pptx"],
+        "application/pdf": [".pdf"],
+        "text/markdown": [".md", ".markdown"],
+        "text/plain": [".txt", ".csv", ".tsv", ".log", ".srt", ".vtt"],
+        "application/json": [".json"],
+        "image/*": [".png", ".jpg", ".jpeg", ".webp", ".gif"]
+      }
+    }
+  ]
+}
