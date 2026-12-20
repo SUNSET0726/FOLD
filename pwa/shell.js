@@ -498,7 +498,7 @@ function studioAction(a,p){
   motion.play(el,[{translate:'0 0'},{translate:'0 -6px'},{translate:'0 0'}],320)
   toast(say[petIdx++%say.length]);break}
  case 'templates':go('templates');break
- case 'imports':if(dlg.open)dlg.close();chooseFile(originalAccept,importSmart);break
+ case 'imports':if(dlg.open)dlg.close();chooseFile('',importSmart);break
  case 'convertList':sheet('格式转换',fileOptions());break
  case 'jot':sheet('记灵感','<div class="jotPanel"><div class="compose"><textarea id="quick" placeholder="刚刚想到了什么？"></textarea><div>'+primary('quick','保存')+'</div></div>'+matrix([['photo','photo','图片'],['camera','camera','拍照'],['link','link','链接'],shortcutsHome[6]])+'</div>');$('#quick').value=draft;$('#quick').onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();act('quick')}};$('#quick').focus();break
  case 'newFold':dlg.close();prepareFold({key:uid(),name:'',outline:'',blocks:[],refs:[]});break

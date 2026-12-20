@@ -30,7 +30,7 @@ pwd=Path('signing/pass.txt')
 if not pwd.exists() and not key.exists():pwd.write_text(secrets.token_hex(20))
 os.environ['FOLD_PASS']=pwd.read_text().strip()
 if not key.exists():run(jdk/'keytool.exe','-genkeypair','-alias','foldtest','-keystore',key,'-storetype','PKCS12','-keyalg','RSA','-keysize','3072','-validity','10000','-dname','CN=FOLD Local Test','-storepass:env','FOLD_PASS')
-apk=Path('out/FOLD-v0.98-test.apk')
+apk=Path('out/FOLD-v0.99-test.apk')
 sign=[java,'-jar',bt/'lib/apksigner.jar']
 run(*sign,'sign','--ks',key,'--ks-pass','env:FOLD_PASS','--ks-key-alias','foldtest','--out',apk,'work/aligned.apk')
 run(*sign,'verify','--verbose','--print-certs',apk)

@@ -673,7 +673,7 @@ function putRef(d,x){
 }
 function menu(x){sheet(x.title||'无标题',x.deleted?line('recover:'+x.id,'clock','恢复')+line('purge:'+x.id,'trash','永久删除'):line('pinItem:'+x.id,'home',x.pinned?'取消置顶':'置顶到工作台')+line('rename:'+x.id,'edit','重命名')+line('fav:'+x.id,'save',x.fav?'取消收藏':'加入收藏')+line('moveto:'+x.id,'folder',S.docs.includes(x)?'移动到项目':'移动分组')+(x.kind==='doc'&&view!=='editor'?line('exportDoc:'+x.id,'exportFile','导出文档'):x.kind==='attach'?line('saveOriginal:'+x.id,'attach','保存原件'):x.kind!=='doc'?line('copy:'+x.id,'note','复制内容'):'')+'<hr>'+(view==='history'?line('omit:'+x.id,'clock','从历史记录移除'):line('delete:'+x.id,'trash','移入回收站')))}
 
-function chooseFile(accept,cb,camera){file.value='';file.accept=accept;if(camera)file.setAttribute('capture','environment');else file.removeAttribute('capture');file.onchange=async()=>{let f=file.files[0];if(!f)return;try{await cb(f)}catch{alertLog('导入失败','请检查文件格式和读取权限。',accept===documentAccept?'importtext':'tools');toast('文件读取失败，请检查格式')}};file.click()}
+function chooseFile(accept,cb,camera){file.value='';if(accept)file.accept=accept;else file.removeAttribute('accept');if(camera)file.setAttribute('capture','environment');else file.removeAttribute('capture');file.onchange=async()=>{let f=file.files[0];if(!f)return;try{await cb(f)}catch{alertLog('导入失败','请检查文件格式和读取权限。',accept===documentAccept?'importtext':'tools');toast('文件读取失败，请检查格式')}};file.click()}
 function media(f,kind,name,ins){const target=ins?id:false;let r=new FileReader;r.onload=()=>capture(kind,name,{src:r.result},target);r.readAsDataURL(f)}
 function download(url,name){if(window.foldNative&&/^(data|blob):/.test(url))return fetch(url).then(r=>r.blob()).then(b=>window.foldNative.save(b,name)).catch(()=>toast('无法保存文件'));let a=document.createElement('a');a.href=url;a.download=name;a.click()}
 function blob(data,name){
@@ -810,7 +810,7 @@ async function act(raw){
 
  case 'restore':return act('showBackup')
 
- case 'originalFile':return chooseFile(originalAccept,saveOriginal)
+ case 'originalFile':return chooseFile('',saveOriginal)
  case 'saveOriginal':return saveAttachment(x)
  case 'viewOriginal':return openOriginal(cur)
  case 'importtext':return chooseFile(documentAccept,importDocument)
